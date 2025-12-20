@@ -1,0 +1,195 @@
+/* WRAPPER */
+.product-section-wrapper {
+  width: 100%;
+  padding: 50px 0;
+  font-family: "Poppins", sans-serif;
+}
+
+/* HEADING */
+.product-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.ph-subtitle {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #BA0E06;
+}
+
+.ph-title {
+  font-size: 34px;
+  font-weight: 800;
+  margin-top: 8px;
+  color: #222;
+}
+
+/* MAIN SECTION */
+.product-section-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  padding: 40px 0;
+}
+
+/* LEFT TABS */
+.ps-left {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  /* position: relative; */
+}
+
+/* ONE RIGHT BORDER FOR COLUMN */
+.ps-left::after {
+  content: "";
+  position: absolute;
+  right: -20px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #d3d3d3;
+  border-radius: 2px;
+}
+
+/* EACH TAB */
+.ps-tab {
+  position: relative;
+  padding: 16px 20px;
+  background: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  color: #444;
+  border-radius: 6px;
+}
+
+.ps-tab:hover {
+  background: #f5f5f5;
+}
+
+/* ACTIVE TAB */
+.ps-tab.active {
+  background: #BA0E06;
+  color: #fff;
+}
+
+/* INDIVIDUAL RIGHT BORDER FOR TAB */
+.ps-tab .right-line {
+  position: absolute;
+  right: -20px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: transparent;
+  transition: 0.3s ease;
+}
+
+/* ACTIVE BORDER COLOR */
+.ps-tab.active .right-line {
+  background: #BA0E06;
+}
+
+/* CENTER IMAGE */
+.ps-center {
+  width: 420px;
+  height: 420px;
+  position: relative;
+}
+
+.ps-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+}
+
+.ps-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* ROTATING BORDER */
+.ps-inner-border {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 3px dashed #ffffff;
+  animation: rotateInside 30s linear infinite;
+  z-index: 2;
+}
+
+@keyframes rotateInside {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* RIGHT CONTENT */
+.ps-right {
+  max-width: 430px;
+}
+
+.ps-heading {
+  font-size: 40px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.ps-desc {
+  color: #555;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.ps-points li {
+  list-style: none;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.ps-points li::before {
+  content: "✔";
+  margin-right: 10px;
+  color: #BA0E06;
+}
+
+.ps-btn {
+  margin-top: 25px;
+  padding: 12px 28px;
+  background: #BA0E06;
+  border: none;
+  font-size: 15px;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.ps-btn:hover {
+  background: #8a0b04;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .product-section-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ps-left::after {
+    display: none;
+  }
+
+  .ps-tab .right-line {
+    display: none;
+  }
+}

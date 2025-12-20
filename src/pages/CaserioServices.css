@@ -1,0 +1,64 @@
+.caserio-service-wrapper {
+  width: 100%;
+  padding: 60px 0;
+  background: #f4f1ee;
+  margin-top: 40px;
+}
+
+.caserio-service-container {
+  max-width: 1250px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+/* CARD */
+.service-card {
+  width: 480px;
+  padding: 35px 40px;
+  border-radius: 35px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  color: #fff;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+}
+
+/* IMAGE CIRCLE */
+.service-image-circle {
+  width: 170px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(255,255,255,0.7);
+}
+
+.service-image-circle img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* TEXT */
+.service-sub {
+  font-size: 13px;
+  opacity: 0.9;
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+   font-family: 'Poppins', sans-serif;
+}
+
+.service-title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+   font-family: 'Poppins', sans-serif;
+}

@@ -1,0 +1,105 @@
+.testimonial-section {
+  display: flex;
+  justify-content: space-between;
+  padding: 30px 0px;
+  background: #ffffff;
+  margin-bottom: -240px;
+ 
+}
+
+.left-content {
+  width: 30%;
+  margin-top: 70px; /* FIXED */
+  margin-left: 20px;
+}
+
+.small-title {
+  letter-spacing: 2px;
+  font-size: 14px;
+  color: #BA0E06;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.main-title {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000000;
+  margin-bottom: 10px;
+}
+
+.desc {
+  opacity: 0.8;
+  width: 95%;
+  font-family: "Poppins", sans-serif;
+  margin-top: 5px; /* FIXED */
+}
+
+.right-carousel {
+  width: 70%;
+  margin-top: 30px;  /* FIXED */
+}
+
+/* CARD */
+.testimonial-card {
+  background: #fff;
+  color: #222;
+  border-radius: 20px;
+  padding: 22px;
+  position: relative;
+  /* min-height: 260px; */
+  box-shadow: 0px 6px 20px rgba(0,0,0,0.1);
+  margin-top: 20px; /* FIXED */
+}
+
+.quote-icon {
+  font-size: 32px;
+  background: #BA0E06;
+  padding: 5px 15px;
+  border-radius: 8px;
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.testimonial-text {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-top: 25px;
+  margin-bottom: 25px;
+  font-family: "Poppins", sans-serif;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-top: 1px solid #ddd;
+  padding-top: 15px;
+}
+
+.profile {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.customer-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.customer-role {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+/* REMOVE SWIPER PAGINATION */
+.swiper-pagination {
+  display: none !important;
+}
