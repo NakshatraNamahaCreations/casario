@@ -1,0 +1,95 @@
+.contact-cards-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  margin-top: 50px;
+  position: relative;
+  z-index: 1;
+  font-family: "Poppins", sans-serif;
+}
+
+/* GRID */
+.contact-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* CARD */
+.contact-card {
+  position: relative;
+  background: #ffffff;
+  padding: 20px 32px;
+  border-radius: 6px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  overflow: hidden;
+}
+
+.contact-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* BACKGROUND ICON (WATERMARK) */
+.bg-icon {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  font-size: 140px;
+  color: rgba(182, 15, 5, 0.08);
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 0.4s ease;
+}
+
+.contact-card:hover .bg-icon {
+  transform: scale(1.1);
+}
+
+/* ICON */
+.icon-box {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid #b60f05;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b60f05;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+/* TEXT */
+.contact-card h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #111;
+}
+
+.contact-card p {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* KEEP CONTENT ABOVE BG ICON */
+.contact-card > *:not(.bg-icon) {
+  position: relative;
+  z-index: 1;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .contact-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}

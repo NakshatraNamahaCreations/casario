@@ -1,0 +1,94 @@
+.process-wrapper {
+  text-align: center;
+  padding: 30px 0;
+  background: #ffffff;
+  font-family: "Poppins", sans-serif;
+}
+
+.process-sub {
+  letter-spacing: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #BA0E06;
+  margin-bottom: 10px;
+}
+
+.process-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #2c2c2c;
+  margin-bottom: 40px;
+}
+
+/* CARDS ROW */
+.process-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* CARD */
+.process-card {
+  width: 300px;
+  background: #f8f8f8;
+  border-radius: 20px;
+  padding: 30px;
+  position: relative;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.step-badge {
+  position: absolute;
+  top: -18px;
+  left: 20px;
+  background: #BA0E06;
+  color: white;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+/* TOP LINE */
+.line-top {
+  width: 80%;
+  height: 3px;
+  background: #BA0E06;
+  margin: 15px auto;
+  border-radius: 5px;
+}
+
+/* ICON */
+.icon-area {
+  margin-top: 10px;
+  margin-bottom: 12px;
+}
+
+.icon-area svg {
+  width: 55px;
+  height: 55px;
+}
+
+/* TEXT */
+.card-content h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2c2c2c;
+  margin-bottom: 10px;
+}
+
+.card-content p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #595959;
+  width: 92%;
+  margin: auto;
+}
+
+/* HOVER EFFECT */
+.process-card:hover {
+  transform: translateY(-8px);
+  transition: 0.3s ease;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}

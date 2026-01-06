@@ -1,0 +1,70 @@
+.category-wrapper {
+  width: 100%;
+  background: #fff;
+  padding: 40px 0;
+}
+
+.category-container {
+  max-width: 1300px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.category-item {
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s ease;
+   font-family: "Poppins", sans-serif;
+   font-weight: 600;
+}
+
+/* Circle Design */
+.icon-circle {
+  width: 90px;
+  height: 90px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+  transition: 0.3s;
+}
+
+.category-icon {
+  font-size: 40px;
+  color: #BA0E06; /* MAIN RED COLOR */
+}
+
+/* Hover Effects */
+.category-item:hover .icon-circle {
+  border-color: #BA0E06;
+  transform: scale(1.07);
+}
+
+.category-item:hover .category-icon {
+  color: #BA0E06;
+}
+
+.category-item:hover .category-name {
+  color: #BA0E06;
+}
+
+.category-name {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #222;
+  letter-spacing: 0.5px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .category-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+}

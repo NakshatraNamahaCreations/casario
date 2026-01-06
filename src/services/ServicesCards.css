@@ -1,0 +1,309 @@
+/* .services-section {
+  padding: 80px 0;
+  background: #fff;
+  font-family: 'poppins', sans-serif;
+}
+
+.services-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+} */
+
+/* CARD */
+/* .services-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  height: 420px;
+  cursor: pointer;
+} */
+
+/* IMAGE */
+/* .services-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+} */
+
+/* DARK OVERLAY */
+/* .services-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: 30px;
+} */
+
+/* CONTENT */
+/* .services-content {
+  color: #fff;
+  transform: translateY(40px);
+  transition: transform 0.45s ease;
+}
+
+.services-content h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 10px;
+} */
+
+/* THIN LINE */
+/* .services-content .line {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.6);
+  margin-bottom: 14px;
+  transition: width 0.45s ease;
+} */
+
+/* DESCRIPTION */
+/* .services-content p {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.45s ease;
+} */
+
+/* HOVER EFFECTS */
+/* .services-card:hover img {
+  transform: scale(1.08);
+}
+
+.services-card:hover .services-content {
+  transform: translateY(0);
+}
+
+.services-card:hover .services-content p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.services-card:hover .services-content .line {
+  width: 180px;
+} */
+
+/* RESPONSIVE */
+/* @media (max-width: 992px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+} */
+
+
+/* SECTION */
+.types-section {
+  position: relative;
+  margin: 0px auto;
+  padding: 100px 20px;
+  font-family: "Poppins", sans-serif;
+
+  background-image: url("../assets/3d-cieling.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  background-attachment: fixed;
+}
+
+.types-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.88); /* light overlay */
+  z-index: 0;
+}
+
+.types-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+
+/* VERTICAL LINE OVERLAY */
+.types-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.05) 0px,
+    rgba(0, 0, 0, 0.05) 1px,
+    transparent 1px,
+    transparent 160px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+.types-heading {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 60px;
+  color: #111;
+}
+
+/* GRID */
+.types-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* CARD */
+.types-card {
+  position: relative;
+  height: 360px;
+  background: #ffffff;
+  overflow: hidden;
+  border: 1px solid #eeeeee;
+  transition: transform 0.4s ease;
+}
+
+.types-card:hover {
+  transform: translateY(-6px);
+}
+
+/* SLIDING BACKGROUND */
+.types-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: translateY(-100%);
+  transition: transform 0.6s ease;
+  z-index: 1;
+}
+
+/* DARK OVERLAY */
+.types-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+/* SHOW BG FROM TOP */
+.types-card:hover .types-bg {
+  transform: translateY(0);
+}
+
+/* CONTENT */
+.types-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #111;
+  transition: color 0.4s ease;
+}
+
+/* ICON */
+.types-icon {
+  font-size: 36px;
+  color: #b60f05;
+  margin-bottom: 20px;
+  transition: color 0.4s ease;
+}
+
+/* TEXT */
+.types-content h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.types-content p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #666;
+  margin-bottom: 24px;
+  transition: color 0.4s ease;
+}
+
+.types-arrow {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* TEXT COLOR CHANGE ON HOVER */
+.types-card:hover .types-content,
+.types-card:hover .types-icon,
+.types-card:hover .types-content p {
+  color: #ffffff;
+}
+
+.types-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+}
+
+.types-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(23%) sepia(95%) saturate(3572%) hue-rotate(353deg) brightness(88%) contrast(96%);
+  transition: filter 0.4s ease;
+}
+
+.types-card:hover .types-icon img {
+  filter: brightness(0) invert(1);
+}
+
+
+/* OPTIONAL: FIRST CARD ACTIVE BY DEFAULT */
+/*
+.types-card:first-child .types-bg {
+  transform: translateY(0);
+}
+.types-card:first-child .types-content,
+.types-card:first-child .types-icon,
+.types-card:first-child .types-content p {
+  color: #ffffff;
+}
+*/
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .types-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .types-heading {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .types-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .types-heading {
+    font-size: 26px;
+  }
+}
