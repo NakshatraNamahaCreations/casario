@@ -1,69 +1,101 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import "./ProductSection.css";
 
-// import img1 from "../assets/soffit.jpg";
-
-import img2 from "../assets/falseceiling.jpg";
-import img3 from "../assets/cealing.jpg";
-import img4 from "../assets/woodfinished.jpg";
+import { MdRoofing } from "react-icons/md";
+import { LuPanelTopOpen } from "react-icons/lu";
+import { GiCeilingLight, GiWindowBars } from "react-icons/gi";
+import { TbSquareRotated } from "react-icons/tb";
+import { RiShapesFill } from "react-icons/ri";
+import { BsGrid3X3GapFill } from "react-icons/bs";
+import { PiWallBold } from "react-icons/pi";
 
 export default function ProductSection() {
   const products = [
-{
-  id: 1,
-  title: "Soffit Panels",
-  desc: "Soffit panels replicate the natural warmth and texture of wood while offering a durable and low-maintenance ceiling solution for modern spaces. Designed for exterior and semi-outdoor ceilings, they combine style with long-lasting performance.",
-  img: "/images/soffit1.png",
-  points: [
-    "Natural wood-inspired texture with refined finish",
-    "Ideal for balcony, porch, and exterior ceilings",
-    "Advanced interlocking system for quick installation",
-
-  ],
-},
+    {
+      id: 1,
+      title: "Soffit Panels",
+      desc: "Soffit panels replicate the natural warmth and texture of wood while offering a durable and low-maintenance ceiling solution for modern spaces.",
+      img: "/images/soffit1.png",
+      points: [
+        "Natural wood-inspired texture with refined finish",
+        "Ideal for balcony, porch, and exterior ceilings",
+        "Advanced interlocking system for quick installation",
+      ],
+    },
     {
       id: 2,
-  title: "False Ceiling Panels",
-  desc: "False ceiling panels enhance interior spaces by adding depth, elegance, and a clean architectural finish. Designed for modern living environments, they seamlessly conceal wiring while improving overall visual appeal and comfort.",
-  img: "/images/soffit2.png",
-  points: [
-    "Smooth and refined ceiling finish for interiors",
-    "Helps conceal lighting, wiring, and HVAC systems",
-    "Enhances acoustic comfort and indoor aesthetics",
-    
-  ],
+      title: "False Ceiling Panels",
+      desc: "False ceiling panels enhance interior spaces by adding depth and elegance.",
+      img: "/images/soffit2.png",
+      points: [
+        "Smooth refined ceiling finish",
+        "Conceals wiring and lighting",
+        "Improves acoustic comfort",
+      ],
     },
     {
       id: 3,
-  title: "Ceiling Panels",
-  desc: "Ceiling panels provide a clean, modern finish while enhancing the overall look and comfort of interior spaces. Designed for versatility, they offer a practical and stylish solution for creating uniform and visually appealing ceilings.",
-  img: "/images/soffit3.png",
-  points: [
-    "Smooth and consistent ceiling appearance",
-    "Quick and easy installation with minimal maintenance",
-    "Enhances interior aesthetics and spatial balance",
-
-  ],
+      title: "Ceiling Panels",
+      desc: "Ceiling panels provide a clean, modern finish for interiors.",
+      img: "/images/soffit3.png",
+      points: [
+        "Uniform ceiling appearance",
+        "Easy installation",
+        "Low maintenance",
+      ],
     },
     {
       id: 4,
-     title: "Wood Finish Panels",
-  desc: "Wood-finished ceiling panels bring the warmth and elegance of natural wood into modern interiors while offering a durable and low-maintenance solution. They create a rich visual texture that enhances the overall ambience of any space.",
-  img: "/images/soffit4.png",
-  points: [
-    "Natural wood-grain texture with premium finish",
-    "Adds warmth and depth to interior ceilings",
-    "Durable, low-maintenance alternative to real wood",
-
-  ],
+      title: "Wood Finish Panels",
+      desc: "Wood-finished panels bring warmth and elegance to interiors.",
+      img: "/images/soffit4.png",
+      points: [
+        "Premium wood-grain texture",
+        "Adds depth and warmth",
+        "Durable alternative to real wood",
+      ],
     },
   ];
 
   const [active, setActive] = useState(products[0]);
 
+  const tabsWrapperRef = useRef(null);
+  const tabRefs = useRef([]);
+
+  const handleTabClick = (item, index) => {
+  setActive(item);
+
+  if (window.innerWidth <= 768) {
+    const container = tabsWrapperRef.current;
+    const tab = tabRefs.current[index];
+
+    if (!container || !tab) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const tabRect = tab.getBoundingClientRect();
+
+    const containerScrollLeft = container.scrollLeft;
+
+    // Distance from tab center to container center
+    const offset =
+      tabRect.left -
+      containerRect.left -
+      containerRect.width / 2 +
+      tabRect.width / 2;
+
+    const targetScroll =
+      containerScrollLeft + offset;
+
+    container.scrollTo({
+      left: targetScroll,
+      behavior: "smooth",
+    });
+  }
+};
+
+
   return (
     <div className="product-section-wrapper">
-      {/* HEADING */}
       <div className="product-header">
         <p className="ph-subtitle">PRODUCT CATEGORIES</p>
         <h2 className="ph-title">Explore Our Premium Materials</h2>
@@ -71,18 +103,20 @@ export default function ProductSection() {
 
       <div className="product-section-container">
         {/* LEFT TABS */}
-        <div className="ps-left">
-          {products.map((item) => (
-            <div
-              key={item.id}
-              className={`ps-tab ${active.id === item.id ? "active" : ""}`}
-              onClick={() => setActive(item)}
-            >
-              {item.title}
-              <div className="right-line"></div>
-            </div>
-          ))}
-        </div>
+      <div className="ps-left" ref={tabsWrapperRef}>
+  {products.map((item, index) => (
+    <div
+      key={item.id}
+      ref={(el) => (tabRefs.current[index] = el)}
+      className={`ps-tab ${active.id === item.id ? "active" : ""}`}
+      onClick={() => handleTabClick(item, index)}
+    >
+      {item.title}
+      <div className="right-line"></div>
+    </div>
+  ))}
+</div>
+
 
         {/* CENTER IMAGE */}
         <div className="ps-center">

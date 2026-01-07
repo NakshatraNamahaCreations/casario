@@ -193,3 +193,103 @@
     display: none;
   }
 }
+
+/* ================= MOBILE OPTIMIZATION ================= */
+@media (max-width: 768px) {
+
+  .product-section-wrapper {
+    padding: 30px 0;
+  }
+
+  .ph-title {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  /* STACK LAYOUT */
+  .product-section-container {
+    flex-direction: column;
+    gap: 30px;
+    padding: 20px 0;
+  }
+
+  /* ---------- TABS → HORIZONTAL SCROLL ---------- */
+  .ps-left {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 0 16px;
+    scrollbar-width: none;
+  }
+
+  .ps-left::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ps-left::after {
+    display: none;
+  }
+
+  .ps-tab {
+    white-space: nowrap;
+    padding: 12px 18px;
+    font-size: 14px;
+    border-radius: 30px;
+    background: #f3f3f3;
+  }
+
+  .ps-tab.active {
+    background: #BA0E06;
+    color: #fff;
+  }
+
+  .ps-tab .right-line {
+    display: none;
+  }
+
+  /* ---------- IMAGE ---------- */
+  .ps-center {
+    width: 260px;
+    height: 260px;
+  }
+
+  .ps-inner-border {
+    inset: 6px;
+    border-width: 2px;
+  }
+
+  /* ---------- CONTENT ---------- */
+  .ps-right {
+    max-width: 100%;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .ps-heading {
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+
+  .ps-desc {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .ps-points {
+    margin-top: 15px;
+    text-align: left;
+  }
+
+  .ps-points li {
+    font-size: 14px;
+  }
+
+  /* ---------- BUTTON ---------- */
+  .ps-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+    border-radius: 8px;
+  }
+}

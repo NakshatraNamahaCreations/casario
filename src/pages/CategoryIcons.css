@@ -1,27 +1,49 @@
+/* ================= ROOT ================= */
+:root {
+  --category-speed: 28s; /* lower = faster */
+}
+
+/* ================= WRAPPER ================= */
 .category-wrapper {
   width: 100%;
-  background: #fff;
+  background: #ffffff;
   padding: 40px 0;
+  overflow: hidden;
 }
 
-.category-container {
-  max-width: 1300px;
-  margin: auto;
+/* ================= MARQUEE ================= */
+.category-marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ================= TRACK ================= */
+.category-track {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 25px;
+  gap: 30px;
+  width: max-content;
+  will-change: transform;
+  margin: 20px auto;
 }
 
+/* pause on hover / touch */
+.category-marquee:hover .category-track {
+  animation-play-state: paused;
+}
+
+/* ================= ITEM ================= */
 .category-item {
   text-align: center;
   cursor: pointer;
-  transition: 0.3s ease;
-   font-family: "Poppins", sans-serif;
-   font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  min-width: 140px;
+  flex-shrink: 0;
 }
 
-/* Circle Design */
+/* ICON */
 .icon-circle {
   width: 90px;
   height: 90px;
@@ -31,25 +53,11 @@
   justify-content: center;
   align-items: center;
   margin: auto;
-  transition: 0.3s;
+  transition: 0.3s ease;
 }
 
 .category-icon {
   font-size: 40px;
-  color: #BA0E06; /* MAIN RED COLOR */
-}
-
-/* Hover Effects */
-.category-item:hover .icon-circle {
-  border-color: #BA0E06;
-  transform: scale(1.07);
-}
-
-.category-item:hover .category-icon {
-  color: #BA0E06;
-}
-
-.category-item:hover .category-name {
   color: #BA0E06;
 }
 
@@ -60,11 +68,69 @@
   letter-spacing: 0.5px;
 }
 
-/* Responsive */
+/* hover */
+.category-item:hover .icon-circle {
+  border-color: #BA0E06;
+  transform: scale(1.07);
+}
+.category-item:hover .category-icon,
+.category-item:hover .category-name {
+  color: #BA0E06;
+}
+
+/* ================= ANIMATION ================= */
+/* Move half width because content is duplicated */
+@keyframes categoryMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ================= MOBILE ================= */
 @media (max-width: 900px) {
-  .category-container {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 30px;
+  .category-item {
+    min-width: 120px;
+  }
+
+  .icon-circle {
+    width: 80px;
+    height: 80px;
+  }
+
+  .category-icon {
+    font-size: 34px;
+  }
+
+  .category-name {
+    font-size: 13px;
+  }
+}
+
+/* ================= ACCESSIBILITY ================= */
+@media (prefers-reduced-motion: reduce) {
+  .category-track {
+    animation: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .category-track {
+    animation: categoryMove var(--category-speed) linear infinite;
+  }
+
+  /* pause on touch / hover */
+  .category-marquee:hover .category-track {
+    animation-play-state: paused;
+  }
+}
+
+/* ================= DESKTOP: SHOW ONLY FIRST SET ================= */
+@media (min-width: 901px) {
+  .category-track .category-item:nth-child(n + 9) {
+    display: none;
   }
 }

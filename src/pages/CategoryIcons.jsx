@@ -23,15 +23,17 @@ export default function CategoryIcons() {
 
   return (
     <div className="category-wrapper">
-      <div className="category-container">
-        {categories.map((item, index) => (
-          <div className="category-item" key={index}>
-            <div className="icon-circle">
-              <span className="category-icon">{item.icon}</span>
+      <div className="category-marquee">
+        <div className="category-track">
+          {[...categories, ...categories].map((item, index) => (
+            <div className="category-item" key={index}>
+              <div className="icon-circle">
+                <span className="category-icon">{item.icon}</span>
+              </div>
+              <p className="category-name">{item.name}</p>
             </div>
-            <p className="category-name">{item.name}</p>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -101,5 +101,6 @@
 @media (max-width: 600px) {
   .contact-form .form-row {
     grid-template-columns: 1fr;
+    ;
   }
 }

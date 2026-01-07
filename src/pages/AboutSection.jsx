@@ -1,6 +1,7 @@
 import React from "react";
 import "./AboutSection.css";
 import aboutImg from "../assets/cas3.jpg"; // replace with your image
+import { Link } from "react-router-dom";
 
 export default function AboutSection() {
   return (
@@ -23,8 +24,9 @@ export default function AboutSection() {
 <p>
   At Casario, we specialize exclusively in ceiling solutions that combine refined design with long-lasting performance. Drawing inspiration from natural textures and modern architectural needs, our ceiling panels are crafted to enhance both interior and exterior ceilings with durability, precision, and timeless visual appeal.
 </p>
-
-            <button style={{paddingLeft:'30px',paddingRight:'30px',paddingTop:'10px',paddingBottom:"10px"}}>READ MORE</button>
+<Link to="/about">
+            <button style={{paddingLeft:'30px',paddingRight:'30px',paddingTop:'10px',paddingBottom:"10px", zIndex:4}}>READ MORE</button>
+            </Link>
           </div>
         </div>
 

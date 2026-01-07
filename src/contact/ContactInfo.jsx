@@ -17,7 +17,7 @@ export default function ContactInfo() {
             <FaEnvelope />
           </div>
           <h4>E-mail address</h4>
-          <p>support@caserio.com</p>
+          <p>info@casariosoffitpanels.com</p>
         </div>
 
         {/* Address Card */}

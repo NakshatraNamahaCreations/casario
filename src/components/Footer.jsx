@@ -76,9 +76,21 @@ export default function Footer() {
 
           {/* CONTACT */}
           <div className="footer-col">
-            <h3>Contact Us</h3>
-            <p><strong>Customer Care:</strong><br />+91 7090311331<br/> 7090311330 </p>
-            <p><strong>Email:</strong><br />support@caserio.com</p>
+            <div class="contact-block">
+  <h3>Contact Us</h3>
+
+  <p class="contact-label">Customer Care</p>
+
+  <a href="tel:+917090311331" class="contact-phone">
+    +91 70903 11331
+  </a>
+
+  <a href="tel:+917090311330" class="contact-phone">
+    +91 70903 11330
+  </a>
+</div>
+
+            <a href="mailto:info@casariosoffitpanels.com"><strong>Email:</strong><br />info@casariosoffitpanels.com</a>
             <p><strong>Office Address:</strong><br />Ground Floor, No.34, 1st Main Road, Avalahalli Mysore Road, New Timber Yard Layout, Bengaluru-560029</p>
           </div>
 

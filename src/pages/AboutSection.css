@@ -118,3 +118,91 @@ margin-bottom: 40px;
   font-size: 16px;
   color: #000000;
 }
+
+/* ================= MOBILE OPTIMIZATION ================= */
+@media (max-width: 768px) {
+
+  .about-wrapper {
+    padding: 20px 0 40px;
+  }
+
+  /* STACK GRID */
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 0 20px;
+  }
+
+  /* TEXT */
+  .sub-title {
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    margin-top: 10px;
+  }
+
+  .main-titles {
+    font-size: 25px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+  }
+
+  /* IMAGE FIX */
+  .about-right img {
+    width: 100%;
+    margin-left: 0;
+    border-radius: 8px;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    width: fit-content;
+    margin-left: 0;
+    padding: 28px;
+  }
+
+  .highlight-box::before {
+    bottom: -12px;
+    left: -12px;
+  }
+
+  .highlight-box h2 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .highlight-box p {
+    font-size: 14px;
+  }
+
+  .highlight-box button {
+    margin-top: 15px;
+  }
+
+  /* SERVICES SECTION */
+  .about-services {
+    max-width: 100%;
+    margin: 40px 0 0;
+    padding: 0 20px;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .service-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    
+  }
+
+  .service-item h3 {
+    font-size: 22px;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .service-item span {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}

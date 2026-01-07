@@ -34,6 +34,7 @@ export default function FeaturedProjects() {
   ];
 
   const [activeBg, setActiveBg] = useState(img1);
+  
 
   return (
     <section
